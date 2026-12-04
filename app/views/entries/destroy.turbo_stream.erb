@@ -2,6 +2,9 @@
 <% if @entries.empty? %>
   <% if @journal.rewrite? %>
     <%= turbo_stream.update "rewrite_reading_mode", "" %>
+    <%= turbo_stream.update "previous_queries",
+                            partial: "journals/previous_queries",
+                            locals: { journal: @journal } %>
   <% else %>
     <%= turbo_stream.update "entries" do %>
       <%= render 'entries/empty_state' %>

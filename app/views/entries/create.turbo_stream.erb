@@ -12,6 +12,9 @@
   <%= turbo_stream.update "rewrite_reading_mode" do %>
     <%= render ReadingModeButtonComponent.new(journal: @journal, reading_mode: false) %>
   <% end %>
+  <%= turbo_stream.update "previous_queries",
+                          partial: "journals/previous_queries",
+                          locals: { journal: @journal } %>
 <% else %>
   <%= turbo_stream.update "reading_mode_button" do %>
     <%= render ReadingModeButtonComponent.new(journal: @journal, reading_mode: @reading_mode) %>

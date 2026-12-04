@@ -21,6 +21,10 @@ Rails.application.routes.draw do
     resources :rewrites, only: [ :create, :show ] do
       collection do
         get :original
+        get :parent_reference
+      end
+      member do
+        get :reference
       end
     end
     resources :entries, only: [ :new, :create, :edit, :update, :destroy ] do

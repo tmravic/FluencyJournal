@@ -110,7 +110,7 @@ RSpec.describe "ViewComponent pages", type: :request do
     expect(response.body).to include(new_journal_entry_path(first_rewrite))
     expect(response.body).to include(open_ai_assistant_journal_path(first_rewrite))
     expect(response.body).to include(original_journal_rewrites_path(journal))
-    expect(response.body).to include(journal_rewrite_path(journal, first_rewrite))
+    expect(response.body).to include(parent_reference_journal_rewrites_path(journal))
     expect(response.body).to include(I18n.t("journal.rewrites"))
     expect(response.body).not_to include(I18n.t("journal.actions.reading_mode"))
     expect(response.body).not_to include(I18n.t("journal.actions.mark_studied"))
@@ -125,8 +125,8 @@ RSpec.describe "ViewComponent pages", type: :request do
     }.to change(Journal, :count).by(1)
 
     second_rewrite = journal.rewrites.order(:id).last
-    expect(response.body).to include(journal_rewrite_path(journal, first_rewrite))
-    expect(response.body).to include(journal_rewrite_path(journal, second_rewrite))
+    expect(response.body).to include(reference_journal_rewrite_path(journal, first_rewrite))
+    expect(response.body).to include(parent_reference_journal_rewrites_path(journal))
   end
 
   it "reads the open rewrite from the button under the parent text" do

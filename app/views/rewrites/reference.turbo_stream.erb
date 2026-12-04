@@ -1,0 +1,8 @@
+<%= turbo_stream.update "compare_results" do %>
+  <div class="compare-results">
+    <%= render "journals/compared_journal", journal: @compared %>
+  </div>
+<% end %>
+<%= turbo_stream.update "previous_queries",
+                        partial: "journals/previous_queries",
+                        locals: { journal: @writing_rewrite, reference: @reference } %>

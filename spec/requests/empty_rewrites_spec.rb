@@ -38,7 +38,7 @@ RSpec.describe "Empty rewrites", type: :request do
 
     expect { start_rewrite(journal) }.not_to change(Journal, :count)
     expect(journal.rewrites.reload).to contain_exactly(first)
-    expect(response.body.scan(journal_rewrite_path(journal, first)).size).to eq(1)
+    expect(response.body.scan(parent_reference_journal_rewrites_path(journal)).size).to eq(1)
   end
 
   it "drops an empty rewrite when the journal is opened or refreshed" do
