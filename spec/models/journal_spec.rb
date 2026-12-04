@@ -40,13 +40,26 @@ RSpec.describe Journal, type: :model do
     Journal.create!(title: "Birthday (1)", user: user, group: user.group, last_interval: 1)
 
     first = journal.writing_rewrite
+    first.entries.create!(content: "A line")
     second = journal.writing_rewrite
+    second.entries.create!(content: "Another line")
     first.destroy!
 
     expect(first.title).to eq("Birthday (2)")
     expect(second.title).to eq("Birthday (3)")
     expect(journal.writing_rewrite.title).to eq("Birthday (2)")
     expect(journal.mark_studied).to be(true)
+  end
+
+  it "reuses the empty rewrite instead of opening a second one" do
+    user = create_user("one-empty")
+    journal = Journal.create!(title: "Birthday", user: user, group: user.group, last_interval: 1)
+
+    first = journal.writing_rewrite
+    second = journal.writing_rewrite
+
+    expect(second).to eq(first)
+    expect(journal.rewrites.reload).to contain_exactly(first)
   end
 
   it "keeps a numbered rewrite title within the title limit" do

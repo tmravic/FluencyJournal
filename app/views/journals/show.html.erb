@@ -1,4 +1,10 @@
 <% content_for :title, "#{t("app_name")} - #{@journal.title}" %>
+<% content_for :head do %>
+  <%# A cached copy of this page would bring an abandoned rewrite screen back. %>
+  <meta name="turbo-cache-control" content="no-cache">
+  <%# Hovering Back to journals must not reuse a response that skipped the delete. %>
+  <meta name="turbo-prefetch" content="false">
+<% end %>
 
 <main class="container">
   <%= back_link t('journal.back_to_journals'), journals_path %>

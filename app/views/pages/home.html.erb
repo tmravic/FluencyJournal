@@ -1,3 +1,8 @@
+<% content_for :head do %>
+  <%# Opening the journal list from here has to hit the server so an empty rewrite is deleted. %>
+  <meta name="turbo-prefetch" content="false">
+<% end %>
+
 <main class="container container--homepage stack">
   <h1><%= t("app_name") %></h1>
   <p><%= t("tagline") %></p>

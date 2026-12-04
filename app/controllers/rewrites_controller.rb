@@ -25,8 +25,9 @@ class RewritesController < ApplicationController
   end
 
   # GET /journals/:journal_id/rewrite/original
+  # A Turbo Stream, so the page-leave hook does not run for this click.
   def original
-    @journal.rewrites.where.missing(:entries).destroy_all
+    @journal.discard_empty_rewrites!
     @journal.rewrites.reset
     @entries = @journal.entries.ordered
     @source_tag = SourceTag::AI_ASSISTANT

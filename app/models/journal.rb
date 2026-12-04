@@ -35,6 +35,15 @@ class Journal < ApplicationRecord
   }
   # Rewrite rows belong to another journal and are not study cards.
   scope :without_rewrites, -> { where(source_journal_id: nil) }
+  # A Rewrite click that was left before any line was saved.
+  scope :empty_rewrites, -> { where.not(source_journal_id: nil).where.missing(:entries) }
+
+  # Drop every rewrite this user started and never wrote in.
+  def self.discard_empty_rewrites_for(user)
+    return unless user
+
+    user.journals.empty_rewrites.destroy_all
+  end
 
   # The signed stream name comes from the array this lambda returns:
   # [journal.group, "journals"].
@@ -61,9 +70,17 @@ class Journal < ApplicationRecord
     "#{text}#{suffix}"
   end
 
-  # A new child journal for this click of Rewrite.
+  # The open empty rewrite, or a new child when the last one already has a line.
+  # A second Rewrite click must not add another empty R chip.
   def writing_rewrite
-    rewrites.create!(title: next_rewrite_title, user: user, group: group)
+    empties = rewrites.where.missing(:entries).order(:id).to_a
+    keeper = empties.shift
+    empties.each(&:destroy!)
+    keeper || rewrites.create!(title: next_rewrite_title, user: user, group: group)
+  end
+
+  def discard_empty_rewrites!
+    rewrites.where.missing(:entries).destroy_all
   end
 
   def rewrite?

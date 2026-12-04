@@ -1,4 +1,8 @@
 <% content_for :title, "#{t("app_name")} - #{t("journal.journals")}" %>
+<% content_for :head do %>
+  <%# Opening a journal from here has to hit the server so an empty rewrite is deleted. %>
+  <meta name="turbo-prefetch" content="false">
+<% end %>
 <%= turbo_stream_from current_group, "journals", "todays", id: "journals_stream_source" %>
 
 <div class="container">

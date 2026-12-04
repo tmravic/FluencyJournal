@@ -118,6 +118,8 @@ RSpec.describe "ViewComponent pages", type: :request do
     expect(response.body).to include("compare-results")
     expect(response.body).to include("One line")
 
+    first_rewrite.entries.create!(content: "Rewrite line")
+
     expect {
       post journal_rewrites_path(journal), headers: turbo_stream_headers
     }.to change(Journal, :count).by(1)
@@ -190,9 +192,10 @@ RSpec.describe "ViewComponent pages", type: :request do
     journal = Journal.create!(title: "Rewrite", user: user, group: user.group, last_interval: 1)
     sign_in(user)
     post journal_rewrites_path(journal), headers: turbo_stream_headers
-    post journal_rewrites_path(journal), headers: turbo_stream_headers
-    first_rewrite, second_rewrite = journal.rewrites.order(:id).to_a
+    first_rewrite = journal.rewrites.sole
     first_rewrite.entries.create!(content: "First rewrite line")
+    post journal_rewrites_path(journal), headers: turbo_stream_headers
+    second_rewrite = journal.rewrites.order(:id).last
     second_rewrite.entries.create!(content: "Second rewrite line")
 
     get journal_rewrite_path(journal, first_rewrite), headers: turbo_stream_headers
@@ -233,9 +236,10 @@ RSpec.describe "ViewComponent pages", type: :request do
     parent_query = create_query_chip(journal)
     sign_in(user)
     post journal_rewrites_path(journal), headers: turbo_stream_headers
-    post journal_rewrites_path(journal), headers: turbo_stream_headers
-    first_rewrite, second_rewrite = journal.rewrites.order(:id).to_a
+    first_rewrite = journal.rewrites.sole
     first_entry = first_rewrite.entries.create!(content: "First rewrite line")
+    post journal_rewrites_path(journal), headers: turbo_stream_headers
+    second_rewrite = journal.rewrites.order(:id).last
     second_entry = second_rewrite.entries.create!(content: "Second rewrite line")
     first_followup = create_followup_chip(first_rewrite, first_entry)
     second_followup = create_followup_chip(second_rewrite, second_entry)
@@ -295,9 +299,10 @@ RSpec.describe "ViewComponent pages", type: :request do
     journal = Journal.create!(title: "Rewrite", user: user, group: user.group, last_interval: 1)
     sign_in(user)
     post journal_rewrites_path(journal), headers: turbo_stream_headers
-    post journal_rewrites_path(journal), headers: turbo_stream_headers
-    kept, empty = journal.rewrites.order(:id).to_a
+    kept = journal.rewrites.sole
     kept.entries.create!(content: "Kept line")
+    post journal_rewrites_path(journal), headers: turbo_stream_headers
+    empty = journal.rewrites.order(:id).last
 
     get original_journal_rewrites_path(journal), headers: turbo_stream_headers
 
