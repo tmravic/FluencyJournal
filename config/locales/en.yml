@@ -74,9 +74,9 @@ en:
   note:
     todays_notes: "Today's Notes"
     all_notes: "All Notes"
-    drafts: "Drafts"
-    draft_journals: "Draft Journals"
-    empty_state_drafts: "You don't have any draft journal notes yet!"
+    drafts: "Ideas"
+    draft_journals: "Journal Ideas"
+    empty_state_drafts: "You don't have any journal ideas yet!"
     close: "Close"
     new: "New"
     new_title: "New note"
@@ -102,7 +102,7 @@ en:
     empty_state_linked: "No notes linked to %{title} yet."
     change_date: "Date"
     placeholder:
-      content: "Input the key word, grammar, or draft journal entry."
+      content: "Input the key word, grammar, or journal idea."
       meaning: "*Optional - Input the meaning in your language."
       meaning_optional: "*Optional - Input the meaning in your language if needed."
       extras: "*Optional - Anything extra like an example sentence"
@@ -238,4 +238,4 @@ en:
         categories:
           vocab: "Vocab"
           grammar: "Grammar"
-          draft_journal: "Draft Journal"
+          draft_journal: "Journal Ideas"

@@ -76,9 +76,9 @@ ja:
   note:
     todays_notes: "今日のノート"
     all_notes: "すべてのノート"
-    drafts: "下書き"
-    draft_journals: "下書き日記"
-    empty_state_drafts: "下書き日記はまだありません！"
+    drafts: "アイデア"
+    draft_journals: "日記のアイデア"
+    empty_state_drafts: "日記のアイデアはまだありません！"
     close: "閉じる"
     new: "新規"
     new_title: "新しいノート"
@@ -104,7 +104,7 @@ ja:
     empty_state_linked: "%{title}にリンクされたノートはまだありません。"
     change_date: "日付"
     placeholder:
-      content: "単語、文法、下書き日記などを入力してください"
+      content: "単語、文法、日記のアイデアなどを入力してください"
       meaning: "※任意：母語での意味を入力してください"
       meaning_optional: "※任意：必要なら母語での意味を入力してください"
       extras: "※任意：例文などの追加情報"
@@ -249,4 +249,4 @@ ja:
         categories:
           vocab: "単語"
           grammar: "文法"
-          draft_journal: "下書き日記"
+          draft_journal: "日記のアイデア"
