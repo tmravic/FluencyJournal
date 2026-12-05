@@ -1,0 +1,2 @@
+class DraftButtonComponent < JournalButtonComponent
+end

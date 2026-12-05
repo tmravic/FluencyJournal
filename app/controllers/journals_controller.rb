@@ -141,16 +141,16 @@ class JournalsController < ApplicationController
     @journal = current_group.journals.find(params[:id])
     @todays_filter = boolean_param(:todays)
 
-    @journals = current_group.journals.without_rewrites.due_or_all(@todays_filter).alphabetical
-
     if boolean_param(:cancel)
       render html: helpers.turbo_frame_tag("compare"), layout: false
       return
     end
 
+    @selectable_journals = journals_for_compare
+
     # where(id: []) matches nothing, so no selection compares nothing.
     selected_ids = Array(params[:journal_ids]).compact_blank
-    @compared_journals = current_group.journals.without_rewrites.where(id: selected_ids).includes(:entries).alphabetical
+    @compared_journals = journals_to_compare(selected_ids)
   end
 
   private
@@ -165,6 +165,35 @@ class JournalsController < ApplicationController
 
   def journals_for(list)
     current_group.journals.without_rewrites.public_send(JOURNAL_LISTS.fetch(list))
+  end
+
+  # The parent's draft stays first, including under the Today's filter.
+  # The rest of the list is the usual alphabetical journals.
+  def journals_for_compare
+    others = current_group.journals.without_rewrites
+                          .due_or_all(@todays_filter)
+                          .alphabetical
+                          .where.not(id: @journal.id)
+                          .to_a
+    draft = compare_draft
+    draft ? [ draft, *others ] : others
+  end
+
+  def compare_draft
+    parent = @journal.rewrite? ? @journal.source_journal : @journal
+    draft = parent.draft
+    draft unless draft.nil? || draft.id == @journal.id
+  end
+
+  def journals_to_compare(selected_ids)
+    allowed = current_group.journals.without_rewrites.where(id: selected_ids)
+    draft = compare_draft
+    if draft && selected_ids.map(&:to_i).include?(draft.id)
+      allowed = current_group.journals.where(id: allowed.select(:id)).or(
+        current_group.journals.where(id: draft.id)
+      )
+    end
+    allowed.includes(:entries).alphabetical
   end
 
   # Forms send the list nested under journal; links send it at the top

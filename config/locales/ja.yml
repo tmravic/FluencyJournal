@@ -140,8 +140,9 @@ ja:
     editing_title: "日記を編集"
     due_today_count: "今日の復習: %{count}"
     finished_today: "今日の学習済み: %{titles}"
-    rewrites: "書き直し"
+    rewrites: "書き直しと下書き"
     rewrite_short: "R"
+    draft_short: "D"
     actions:
       studied: "学習済み"
       mark_studied: "学習済み"
@@ -153,6 +154,7 @@ ja:
       linked_notes: "リンクしたノート"
       compare: "比較"
       rewrite: "書き直す"
+      draft: "下書き"
   entry:
     entry: "第%{number}文"
     listen: "聞く"

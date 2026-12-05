@@ -43,6 +43,8 @@
   --color-secondary-rotate: hsl(120, 45%, 56%);
   --color-tertiary:         hsl(49, 89%, 64%);
   --color-glint:            hsl(210, 100%, 82%);
+  --color-draft:            hsl(204, 62%, 86%);
+  --color-draft-border:     hsl(204, 42%, 70%);
 
   // Neutral colors
   --color-white:      hsl(0, 0%, 100%);
@@ -77,6 +79,8 @@
 
   --color-primary-bg: hsl(350, 32%, 18%);
   --color-glint:      hsl(210, 18%, 22%);   /* .card backgrounds */
+  --color-draft:      hsl(204, 38%, 30%);
+  --color-draft-border: hsl(204, 32%, 46%);
 
   --shadow-large:  2px 4px 14px hsl(0 0% 0% / 0.55);
   --shadow-small:  1px 3px 8px hsl(0 0% 0% / 0.4);

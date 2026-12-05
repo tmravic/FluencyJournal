@@ -27,6 +27,11 @@ Rails.application.routes.draw do
         get :reference
       end
     end
+    resources :drafts, only: [ :create, :show ] do
+      member do
+        get :reference
+      end
+    end
     resources :entries, only: [ :new, :create, :edit, :update, :destroy ] do
       member do
         get :speak

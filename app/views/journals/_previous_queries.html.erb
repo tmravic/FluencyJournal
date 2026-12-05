@@ -36,7 +36,8 @@
 <% end %>
 <% end %>
 
-<% if rewrites_journal.rewrites.any? %>
+<% parent_draft = rewrites_journal.draft %>
+<% if rewrites_journal.rewrites.any? || parent_draft %>
   <h4><%= t("journal.rewrites") %></h4>
   <% rewrites_journal.rewrites.each do |rewrite| %>
     <% if preview_rewrites %>
@@ -55,6 +56,26 @@
       <%= link_to t("journal.rewrite_short"),
                   journal_rewrite_path(rewrites_journal, rewrite),
                   class: "btn btn--light",
+                  data: { turbo_stream: true } %>
+    <% end %>
+  <% end %>
+  <% if parent_draft %>
+    <% if preview_rewrites %>
+      <% selected = shown_rewrite == parent_draft && parent_draft != journal %>
+      <% chip_path = if parent_draft == journal || selected
+                       parent_reference_journal_rewrites_path(rewrites_journal)
+                     else
+                       reference_journal_draft_path(rewrites_journal, parent_draft)
+                     end %>
+      <%= link_to t("journal.draft_short"),
+                  chip_path,
+                  class: selected ? "btn btn--secondary" : "btn btn--draft",
+                  aria: ({ current: true } if selected),
+                  data: { turbo_stream: true } %>
+    <% else %>
+      <%= link_to t("journal.draft_short"),
+                  journal_draft_path(rewrites_journal, parent_draft),
+                  class: "btn btn--draft",
                   data: { turbo_stream: true } %>
     <% end %>
   <% end %>

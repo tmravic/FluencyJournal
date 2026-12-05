@@ -5,7 +5,7 @@ class NumberRewriteTitles < ActiveRecord::Migration[8.1]
 
     Journal.where(id: parent_ids).find_each do |parent|
       number = 1
-      parent.rewrites.order(:id).each do |rewrite|
+      Journal.where(source_journal_id: parent.id).order(:id).each do |rewrite|
         title = nil
         loop do
           title = Journal.rewrite_title(parent.title, number)
