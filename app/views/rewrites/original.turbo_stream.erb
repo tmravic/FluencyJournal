@@ -33,8 +33,11 @@
 <%= turbo_stream.update "rewrite_button" do %>
   <%= render RewriteButtonComponent.new(journal: @journal) %>
 <% end %>
+<%= turbo_stream.update "draft_button" do %>
+  <%= render DraftButtonComponent.new(journal: @journal) %>
+<% end %>
 <%= turbo_stream.update "previous_queries" do %>
-  <% if @journal.ai_queries.any? || @journal.rewrites.any? %>
+  <% if @journal.ai_queries.any? || @journal.rewrites.any? || @journal.draft.present? %>
     <%= render "journals/previous_queries", journal: @journal %>
   <% end %>
 <% end %>

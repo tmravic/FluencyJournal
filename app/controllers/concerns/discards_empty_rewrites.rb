@@ -61,9 +61,10 @@ module DiscardsEmptyRewrites
     purpose.include?("prefetch")
   end
 
-  # The rewrite screen's own requests name that rewrite. Keep its row.
+  # The rewrite screen's own requests name that rewrite. drafts#show names
+  # the draft, so an HTML hit can redirect without deleting that row first.
   def request_targets_a_rewrite?
-    id = if controller_path == "rewrites" && action_name == "show"
+    id = if controller_path.in?(%w[rewrites drafts]) && action_name == "show"
       params[:id]
     elsif params[:journal_id].present?
       params[:journal_id]

@@ -35,6 +35,7 @@
   <%= turbo_stream.update "linked_notes_button", "" %>
   <%= turbo_stream.update "compare_button", "" %>
   <%= turbo_stream.update "rewrite_button", "" %>
+  <%= turbo_stream.update "draft_button", "" %>
   <%= turbo_stream.update "previous_queries", "" %>
 <% else %>
   <%= turbo_stream.update "start_entry_button" do %>
@@ -53,6 +54,7 @@
   <%= turbo_stream.update "rewrite_button" do %>
     <%= render OriginalJournalButtonComponent.new(journal: journal) %>
   <% end %>
+  <%= turbo_stream.update "draft_button", "" %>
   <%= turbo_stream.update "previous_queries",
                           partial: "journals/previous_queries",
                           locals: { journal: rewrite } %>

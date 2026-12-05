@@ -41,6 +41,27 @@ RSpec.describe "GET /journals/:id/compare", type: :request do
     expect(option_titles(response.body)).to eq(%w[Mango Zebra])
   end
 
+  it "lists the parent draft first, including when only due journals show" do
+    draft = current.writing_draft
+    draft.entries.create!(content: "下書きの本文")
+    current.writing_rewrite.entries.create!(content: "書き直しの本文")
+    apple.writing_draft
+
+    get compare_journal_path(current)
+
+    expect(option_titles(response.body)).to eq([ draft.title, "Apple", "Mango", "Zebra" ])
+
+    get compare_journal_path(current, todays: true)
+
+    expect(option_titles(response.body)).to eq([ draft.title, "Mango", "Zebra" ])
+
+    get compare_journal_path(current, journal_ids: [ draft.id.to_s, apple.id.to_s ])
+
+    expect(response.body).to include("下書きの本文")
+    expect(response.body).to include("Appleの本文")
+    expect(response.body).not_to include("書き直しの本文")
+  end
+
   it "shows the selected journals' entries, ignoring blank ids" do
     get compare_journal_path(current, journal_ids: [ "", zebra.id.to_s, apple.id.to_s ])
 

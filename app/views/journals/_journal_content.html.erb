@@ -49,6 +49,9 @@
     <%= turbo_frame_tag "rewrite_button" do %>
       <%= render RewriteButtonComponent.new(journal: @journal) %>
     <% end %>
+    <%= turbo_frame_tag "draft_button" do %>
+      <%= render DraftButtonComponent.new(journal: @journal) %>
+    <% end %>
   </div>
   <br>
 
@@ -81,7 +84,7 @@
     <% end %>
     <hr>
     <%= turbo_frame_tag "previous_queries" do %>
-      <% if @journal.ai_queries.any? || @journal.rewrites.any? %>
+      <% if @journal.ai_queries.any? || @journal.rewrites.any? || @journal.draft.present? %>
         <%= render partial: "journals/previous_queries", locals: { journal: @journal } %>
       <% end %>
     <% end %>

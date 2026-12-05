@@ -3,6 +3,8 @@ class RewritesController < ApplicationController
 
   # POST /journals/:journal_id/rewrite
   def create
+    @journal.discard_empty_draft!
+    @journal.association(:draft).reset
     @rewrite = @journal.writing_rewrite
     @journal.rewrites.reset
     prepare_rewrite_screen
@@ -30,7 +32,7 @@ class RewritesController < ApplicationController
   # none is empty, is the normal edit screen.
   def reference
     clicked = @journal.rewrites.find(params[:id])
-    writing = empty_writing_rewrite
+    writing = @journal.empty_writing_child
 
     if writing.nil? || clicked == writing
       @rewrite = clicked
@@ -56,7 +58,7 @@ class RewritesController < ApplicationController
   # Put the parent text back in the compare frame.
   def parent_reference
     @compared = @journal
-    @writing_rewrite = empty_writing_rewrite || @journal
+    @writing_rewrite = @journal.empty_writing_child || @journal
     @reference = nil
 
     respond_to do |format|
@@ -83,10 +85,5 @@ class RewritesController < ApplicationController
 
   def prepare_rewrite_screen
     @source_tag = SourceTag::AI_ASSISTANT
-  end
-
-  # At most one rewrite on this parent has no lines.
-  def empty_writing_rewrite
-    @journal.rewrites.where.missing(:entries).order(:id).last
   end
 end

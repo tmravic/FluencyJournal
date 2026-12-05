@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_19_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -93,8 +93,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_120000) do
     t.decimal "easiness_factor", precision: 4, scale: 2, default: "2.5", null: false
     t.integer "repetitions", default: 0, null: false
     t.bigint "source_journal_id"
+    t.string "type"
     t.index ["group_id"], name: "index_journals_on_group_id"
     t.index ["last_studied_at"], name: "index_journals_on_last_studied_at"
+    t.index ["source_journal_id"], name: "index_journals_on_one_draft_per_source", unique: true, where: "((type)::text = 'Draft'::text)"
     t.index ["source_journal_id"], name: "index_journals_on_source_journal_id"
     t.index ["user_id"], name: "index_journals_on_user_id"
   end

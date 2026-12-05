@@ -1,6 +1,4 @@
 <%= turbo_frame_tag "compare" do %>
-  <% selectable_journals = @journals.where.not(id: @journal.id) %>
-
   <%= form_with url: compare_journal_path(@journal),
                 method: :get,
                 class: "compare-form",
@@ -15,7 +13,7 @@
 
     <%= select_tag "journal_ids[]",
                    options_from_collection_for_select(
-                     selectable_journals,
+                     @selectable_journals,
                      :id,
                      :title,
                      params[:journal_ids]
@@ -24,7 +22,7 @@
                    required: true,
                    id: "compare_journal_ids",
                    class: "note__journal-select",
-                   size: [ [ selectable_journals.size, 1 ].max, 6 ].min.clamp(3, 6) %>
+                   size: [ [ @selectable_journals.size, 1 ].max, 6 ].min.clamp(3, 6) %>
 
     <div class="form__actions">
       <%= link_to t("cancel"),

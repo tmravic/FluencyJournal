@@ -82,6 +82,20 @@
     }
   }
 
+  &--draft {
+    color: var(--color-dark);
+    background-color: var(--color-draft);
+    border-color: var(--color-draft-border);
+
+    &:hover,
+    &:focus,
+    &:focus-within,
+    &:active {
+      color: var(--color-dark);
+      filter: brightness(92%);
+    }
+  }
+
   &--dark {
     color: var(--color-white);
     border-color: var(--color-inverse);

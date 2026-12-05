@@ -14,6 +14,25 @@ RSpec.describe "journal action components", type: :component do
     expect(rendered_content).to include(I18n.t("journal.actions.rewrite"))
   end
 
+  it "posts Draft for the journal" do
+    render_inline(DraftButtonComponent.new(journal: journal))
+
+    expect(rendered_content).to include(journal_drafts_path(journal))
+    expect(rendered_content).to include("btn btn--light")
+    expect(rendered_content).to include('method="post"')
+    expect(rendered_content).to include(I18n.t("journal.actions.draft"))
+    expect(I18n.t("journal.actions.draft", locale: :en)).to eq("Draft")
+    expect(I18n.t("journal.actions.draft", locale: :ja)).to eq("下書き")
+    expect(I18n.t("journal.draft_short", locale: :en)).to eq("D")
+    expect(I18n.t("journal.draft_short", locale: :ja)).to eq("D")
+
+    I18n.with_locale(:ja) do
+      render_inline(DraftButtonComponent.new(journal: journal))
+
+      expect(rendered_content).to include("下書き")
+    end
+  end
+
   it "shows listen and the dark exit link while reading" do
     render_inline(ReadingModeButtonComponent.new(journal: journal, reading_mode: true))
 

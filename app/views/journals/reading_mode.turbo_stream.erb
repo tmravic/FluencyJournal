@@ -33,6 +33,7 @@
   <%= turbo_stream.update "linked_notes_button", '' %>
   <%= turbo_stream.update "compare_button", '' %>
   <%= turbo_stream.update "rewrite_button", '' %>
+  <%= turbo_stream.update "draft_button", '' %>
   <%= turbo_stream.update "reading_mode_button" do %>
     <%= render ReadingModeButtonComponent.new(journal: @journal, reading_mode: @reading_mode) %>
   <% end %>
@@ -74,9 +75,12 @@
     <%= turbo_stream.update "rewrite_button" do %>
       <%= render RewriteButtonComponent.new(journal: @journal) %>
     <% end %>
+    <%= turbo_stream.update "draft_button" do %>
+      <%= render DraftButtonComponent.new(journal: @journal) %>
+    <% end %>
   <% end %>
 
-  <% if @journal.ai_queries.any? || @journal.rewrites.any? %>
+  <% if @journal.ai_queries.any? || @journal.rewrites.any? || @journal.draft.present? %>
     <%= turbo_stream.update "previous_queries",
                             partial: "journals/previous_queries",
                             locals: { journal: @journal } %>

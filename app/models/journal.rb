@@ -4,7 +4,8 @@ class Journal < ApplicationRecord
   belongs_to :user
   belongs_to :group
   belongs_to :source_journal, class_name: "Journal", optional: true
-  has_many :rewrites, class_name: "Journal", foreign_key: :source_journal_id, dependent: :destroy
+  has_many :rewrites, class_name: "Rewrite", foreign_key: :source_journal_id, dependent: :destroy
+  has_one :draft, class_name: "Draft", foreign_key: :source_journal_id, dependent: :destroy
   has_many :entries, -> { order(:position) }, dependent: :destroy
   has_and_belongs_to_many :notes
   has_many :ai_queries, dependent: :destroy
@@ -70,6 +71,15 @@ class Journal < ApplicationRecord
     "#{text}#{suffix}"
   end
 
+  # "Birthday (Draft)". Pass a number for "Birthday (Draft 2)".
+  def self.draft_title(base, number = nil)
+    suffix = number.nil? ? " (Draft)" : " (Draft #{number})"
+    text = base.to_s
+    overflow = text.length + suffix.length - MAX_TITLE_LENGTH
+    text = text[0, text.length - overflow] if overflow.positive?
+    "#{text}#{suffix}"
+  end
+
   # The open empty rewrite, or a new child when the last one already has a line.
   # A second Rewrite click must not add another empty R chip.
   def writing_rewrite
@@ -79,8 +89,27 @@ class Journal < ApplicationRecord
     keeper || rewrites.create!(title: next_rewrite_title, user: user, group: group)
   end
 
-  def discard_empty_rewrites!
+  # The one draft on this parent. A second Draft click reopens it.
+  def writing_draft
+    draft || create_draft!(title: next_draft_title, user: user, group: group)
+  end
+
+  # The empty rewrite, or the draft when that child has no lines.
+  def empty_writing_child
+    rewrites.where.missing(:entries).order(:id).last ||
+      (draft if draft&.entries&.none?)
+  end
+
+  def discard_empty_rewrites!(keep_draft: false)
     rewrites.where.missing(:entries).destroy_all
+    discard_empty_draft! unless keep_draft
+  end
+
+  def discard_empty_draft!
+    return if draft.nil? || draft.entries.any?
+
+    draft.destroy!
+    association(:draft).reset
   end
 
   def rewrite?
@@ -128,6 +157,18 @@ class Journal < ApplicationRecord
     number = 1
     loop do
       candidate = self.class.rewrite_title(title, number)
+      return candidate unless user.journals.exists?(title: candidate)
+      number += 1
+    end
+  end
+
+  def next_draft_title
+    plain = self.class.draft_title(title)
+    return plain unless user.journals.exists?(title: plain)
+
+    number = 2
+    loop do
+      candidate = self.class.draft_title(title, number)
       return candidate unless user.journals.exists?(title: candidate)
       number += 1
     end

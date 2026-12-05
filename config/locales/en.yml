@@ -138,8 +138,9 @@ en:
     editing_title: "Editing journal"
     due_today_count: "Due today: %{count}"
     finished_today: "Finished today: %{titles}"
-    rewrites: "Rewrites"
+    rewrites: "Rewrites and Drafts"
     rewrite_short: "R"
+    draft_short: "D"
     actions:
       studied: "Studied"
       mark_studied: "Mark Studied"
@@ -151,6 +152,7 @@ en:
       linked_notes: "Linked Notes"
       compare: "Compare"
       rewrite: "Rewrite"
+      draft: "Draft"
   entry:
     entry: "Entry %{number}"
     listen: "Listen"
