@@ -33,15 +33,16 @@ class AiOutput < ApplicationRecord
     ai_query.user
   end
 
-  # Listen reads the learning-language line on the card. A change row stores
-  # the whole corrected paragraph and the English note ahead of that line.
+  # Listen reads the card. A change card shows the original line, the
+  # replacement, and the note. Its stored record starts with the whole
+  # corrected paragraph, which belongs to the other card.
   def spoken_text
     if corrected_text?
       ai_query.corrected_text.to_s.strip.presence || content
     elsif assessment? || used_on_a_followup?(change_keyword)
       content
     else
-      corrected_fragment.presence || content
+      spoken_change.presence || content
     end
   end
 
@@ -134,7 +135,18 @@ class AiOutput < ApplicationRecord
     ai_query.change_content(self.identifier, change_keyword).is_a?(String)
   end
 
-  def corrected_fragment
-    ai_query.change_sides(identifier, change_keyword)&.last.to_s.strip.presence
+  def spoken_change
+    before_text, after_text = ai_query.change_sides(identifier, change_keyword)
+    lines = []
+    [ before_text, after_text ].each do |line|
+      text = line.to_s.strip.presence
+      lines << text if text && lines.last != text
+    end
+    return if lines.empty?
+
+    reader = ai_query.user
+    note = ai_query.change_explanation(change_keyword, identifier, Prompt.explanation_language_code(reader)) if reader
+    lines << "(#{note.to_s.strip})" if note.present?
+    lines.join("\n")
   end
 end

@@ -158,15 +158,19 @@ RSpec.describe AiOutput, type: :model do
       }.to_json
     end
 
-    it "reads the corrected fragment on a change, not the stored paragraph and note" do
+    it "reads the whole change card, not the stored corrected paragraph" do
       user, prompt, query = assistant_records(spoken_body)
       output = query.ai_outputs.build(identifier: "3", made_note: false)
       output.content = output.assemble_content(prompt.change_keyword, user)
       output.save!
 
-      expect(output.content).to include("もう一つの心配なのは、人が現金にアクセスできなくなったりする。")
-      expect(output.content).to include("Corrected '貨幣' to '現金'")
-      expect(output.spoken_text).to eq("人が現金にアクセスできなくなったりする")
+      expect(output.content).to start_with("もう一つの心配なのは、人が現金にアクセスできなくなったりする。")
+      expect(output.spoken_text).to eq(<<~TEXT.strip)
+        人は貨幣をアクセスできなくなったりする
+        人が現金にアクセスできなくなったりする
+        (Corrected '貨幣' to '現金' and fixed the verb structure to 'アクセスできなくなったり'.)
+      TEXT
+      expect(output.spoken_text).not_to include("もう一つの心配なのは、人が現金にアクセスできなくなったりする。")
     end
 
     it "reads the corrected sentence shown on that card" do

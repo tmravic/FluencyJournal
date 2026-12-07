@@ -66,7 +66,7 @@ RSpec.describe "Speak endpoints (characterization)", type: :request do
     end
   end
 
-  it "speaks the corrected fragment of a change, not the stored paragraph" do
+  it "speaks the whole change card, not the stored corrected paragraph" do
     user = make_user("Japanese")
     post session_path, params: { email_address: user.email_address, password: "password" }
     journal = Journal.create!(title: "Change speech", user: user, group: group, last_interval: 1)
@@ -99,7 +99,11 @@ RSpec.describe "Speak endpoints (characterization)", type: :request do
 
     expect(XAiTtsService).to have_received(:new).with(
       api_key: Rails.application.credentials.xai[:api_key],
-      text: "人が現金にアクセスできなくなったりする",
+      text: <<~TEXT.strip,
+        人は貨幣をアクセスできなくなったりする
+        人が現金にアクセスできなくなったりする
+        (Corrected '貨幣' to '現金'.)
+      TEXT
       language: "ja"
     )
   end
