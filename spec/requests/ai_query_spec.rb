@@ -19,6 +19,7 @@ RSpec.describe "AiQueries", type: :request do
     it "renders the corrected text card with its actions" do
       output = ai_query.ai_outputs.create!(identifier: "corrected_text", content: "訂正された文です。",
                                            made_note: false, role: :line)
+      change = ai_query.ai_outputs.create!(identifier: "1", content: "直したところです。", made_note: false)
 
       get journal_ai_query_path(journal, ai_query)
 
@@ -27,6 +28,10 @@ RSpec.describe "AiQueries", type: :request do
       expect(response.body).to include(I18n.t("ai_query.corrected_text"))
       expect(response.body).to include(ai_output_path(output))
       expect(response.body).to include(journal_ai_query_path(journal, ai_query))
+      expect(response.body).to include(speak_ai_output_path(output))
+      expect(response.body).to include(speak_ai_output_path(change))
+      expect(response.body).to include(I18n.t("entry.listen"))
+      expect(response.body).to include('data-controller="tts"')
     end
 
     it "renders a query that has no corrected text" do
