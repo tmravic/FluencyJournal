@@ -89,6 +89,9 @@
       <% end %>
     <% end %>
     <hr>
+    <%= turbo_frame_tag "start_entry_below", class: "start-entry-below" do %>
+      <%= render StartEntryButtonComponent.new(journal: @journal) %>
+    <% end %>
     <%= turbo_frame_tag "ai_assistant" %>
     <%= turbo_frame_tag "followup_output_ai_assistant" %>
   </div>

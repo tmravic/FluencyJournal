@@ -27,6 +27,7 @@
   <%= turbo_stream.update "ai_assistant", '' %>
   <%= turbo_stream.update "open_ai_assistant_button", '' %>
   <%= turbo_stream.update "start_entry_button", '' %>
+  <%= turbo_stream.update "start_entry_below", '' %>
   <%= turbo_stream.update "mark_studied_button", '' %>
   <%= turbo_stream.update "change_journal_due_date_button", '' %>
   <%= turbo_stream.update "double_check_button", '' %>
@@ -50,6 +51,9 @@
     <%= render OpenAiAssistantButtonComponent.new(journal: writing_journal) %>
   <% end %>
   <%= turbo_stream.update "start_entry_button" do %>
+    <%= render StartEntryButtonComponent.new(journal: writing_journal) %>
+  <% end %>
+  <%= turbo_stream.update "start_entry_below" do %>
     <%= render StartEntryButtonComponent.new(journal: writing_journal) %>
   <% end %>
 

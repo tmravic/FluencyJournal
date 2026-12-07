@@ -50,6 +50,12 @@
   display: none;
 }
 
+// The lower Start entry control sits in .stack. Hide it once the form is
+// open so the empty frame does not leave a gap above the assistant.
+.start-entry-below:not(:has(*)) {
+  display: none;
+}
+
 .rewrite-reading-mode:has(*) {
   display: flex;
   flex-wrap: wrap;
