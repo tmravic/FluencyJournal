@@ -65,4 +65,42 @@ RSpec.describe "Speak endpoints (characterization)", type: :request do
       end
     end
   end
+
+  it "speaks the corrected fragment of a change, not the stored paragraph" do
+    user = make_user("Japanese")
+    post session_path, params: { email_address: user.email_address, password: "password" }
+    journal = Journal.create!(title: "Change speech", user: user, group: group, last_interval: 1)
+    prompt = EntryPrompt.create!(
+      raw_prompt: "x",
+      ai_model: Prompt::DEFAULT_MODEL,
+      uuid: SecureRandom.uuid,
+      sent_role_prompt: "r"
+    )
+    query = AiQuery.create!(
+      journal: journal,
+      prompt: prompt,
+      raw_response: {
+        "change_3" => {
+          "content" => "人は貨幣をアクセスできなくなったりする → 人が現金にアクセスできなくなったりする",
+          "explanation_en" => "Corrected '貨幣' to '現金'."
+        },
+        "corrected_text" => "もう一つの心配なのは、人が現金にアクセスできなくなったりする。"
+      }.to_json
+    )
+    output = query.ai_outputs.create!(
+      identifier: "3",
+      content: "もう一つの心配なのは、人が現金にアクセスできなくなったりする。\n(Corrected '貨幣' to '現金'.)\nbefore\n↓\nafter",
+      made_note: false
+    )
+    service = instance_double(XAiTtsService, call: "MP3-BYTES")
+    allow(XAiTtsService).to receive(:new).and_return(service)
+
+    get speak_ai_output_path(output)
+
+    expect(XAiTtsService).to have_received(:new).with(
+      api_key: Rails.application.credentials.xai[:api_key],
+      text: "人が現金にアクセスできなくなったりする",
+      language: "ja"
+    )
+  end
 end

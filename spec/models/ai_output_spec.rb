@@ -146,4 +146,55 @@ RSpec.describe AiOutput, type: :model do
         .to start_with("マイクロニードルの施術を受けました。")
     end
   end
+
+  describe "#spoken_text" do
+    let(:spoken_body) do
+      {
+        "change_3" => {
+          "content" => "人は貨幣をアクセスできなくなったりする → 人が現金にアクセスできなくなったりする",
+          "explanation_en" => "Corrected '貨幣' to '現金' and fixed the verb structure to 'アクセスできなくなったり'."
+        },
+        "corrected_text" => "もう一つの心配なのは、人が現金にアクセスできなくなったりする。"
+      }.to_json
+    end
+
+    it "reads the corrected fragment on a change, not the stored paragraph and note" do
+      user, prompt, query = assistant_records(spoken_body)
+      output = query.ai_outputs.build(identifier: "3", made_note: false)
+      output.content = output.assemble_content(prompt.change_keyword, user)
+      output.save!
+
+      expect(output.content).to include("もう一つの心配なのは、人が現金にアクセスできなくなったりする。")
+      expect(output.content).to include("Corrected '貨幣' to '現金'")
+      expect(output.spoken_text).to eq("人が現金にアクセスできなくなったりする")
+    end
+
+    it "reads the corrected sentence shown on that card" do
+      _user, _prompt, query = assistant_records(spoken_body)
+      output = query.ai_outputs.create!(
+        identifier: "corrected_text",
+        content: "元の文\n↓\nもう一つの心配なのは、人が現金にアクセスできなくなったりする。",
+        made_note: false
+      )
+
+      expect(output.spoken_text).to eq("もう一つの心配なのは、人が現金にアクセスできなくなったりする。")
+    end
+
+    it "keeps a followup answer, including its note" do
+      user, _prompt, query = assistant_records(
+        { "answer_1" => { "content" => "願い (ねが)い", "explanation_en" => "wish" } }.to_json
+      )
+      prompt = FreeQuestionPrompt.create!(
+        raw_prompt: "followup",
+        sent_role_prompt: "role",
+        ai_model: Prompt::DEFAULT_MODEL,
+        uuid: SecureRandom.uuid
+      )
+      query.update!(prompt: prompt)
+      output = query.ai_outputs.build(identifier: "1", made_note: false)
+      output.content = output.assemble_content(prompt.change_keyword, user)
+
+      expect(output.spoken_text).to eq("願い (ねが)い\n(wish)")
+    end
+  end
 end

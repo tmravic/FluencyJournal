@@ -6,7 +6,7 @@ class AiOutputsController < ApplicationController
 
   # GET /ai_outputs/:id/speak
   def speak
-    speak_text(@ai_output.content)
+    speak_text(@ai_output.spoken_text)
   end
 
   def destroy

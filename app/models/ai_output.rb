@@ -33,6 +33,18 @@ class AiOutput < ApplicationRecord
     ai_query.user
   end
 
+  # Listen reads the learning-language line on the card. A change row stores
+  # the whole corrected paragraph and the English note ahead of that line.
+  def spoken_text
+    if corrected_text?
+      ai_query.corrected_text.to_s.strip.presence || content
+    elsif assessment? || used_on_a_followup?(change_keyword)
+      content
+    else
+      corrected_fragment.presence || content
+    end
+  end
+
   def assemble_content(change_keyword, user)
     assign_role_from_identifier
     parsed = ai_query.parsed_response
@@ -120,5 +132,9 @@ class AiOutput < ApplicationRecord
 
   def used_on_a_followup?(change_keyword)
     ai_query.change_content(self.identifier, change_keyword).is_a?(String)
+  end
+
+  def corrected_fragment
+    ai_query.change_sides(identifier, change_keyword)&.last.to_s.strip.presence
   end
 end
