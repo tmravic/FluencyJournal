@@ -1,6 +1,6 @@
 <%= turbo_stream.remove @note %>
 <% if @todays_notes_empty %>
-  <%= turbo_stream.update "new_note", partial: "notes/empty_state_today" %>
+  <%= turbo_stream.update "new_note", partial: "notes/empty_state", locals: { list: "todays_notes" } %>
   <%= turbo_stream.update "note_header", "" %>
 <% end %>
 <%= turbo_stream.update "due_today_notes_count",

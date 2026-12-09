@@ -1,16 +1,29 @@
 <div class="empty-state empty-state--only-child">
   <p class="empty-state__text">
-    <%= t("note.empty_state") %>
+    <%= t(case list
+          when "todays_notes" then "note.empty_state_due"
+          when "draft_notes" then "note.empty_state_drafts"
+          when "journal" then "note.empty_state_linked"
+          else "note.empty_state"
+          end, title: (@journal.title if list == "journal")) %>
   </p>
 
-  <%= render "notes/drafts_notes_button" %>
-  <%= render "notes/todays_notes_button" %>
+  <% if list == "todays_notes" || list == "all_notes" %>
+    <%= render "notes/list_button", list: "draft_notes" %>
+  <% end %>
+  <% if list == "all_notes" || list == "draft_notes" %>
+    <%= render "notes/list_button", list: "todays_notes" %>
+  <% end %>
+  <% if list != "all_notes" %>
+    <%= render "notes/list_button", list: "all_notes" %>
+  <% end %>
 
-  <%= link_to t("note.add_note"),
-              new_note_path(view_context: "all_notes"),
-              class: "btn btn--primary",
-              data: { turbo_frame: dom_id(Note.new) } %>
-<!--Why doesn't this frame exist after I delete the last note?-->
+  <% unless list == "journal" %>
+    <%= link_to t("note.add_note"),
+                new_note_path(view_context: list),
+                class: "btn btn--primary",
+                data: { turbo_frame: dom_id(Note.new) } %>
+  <% end %>
 
-    <%= render "notes/close_notes_button" %>
+  <%= render "notes/close_notes_button" %>
 </div>

@@ -1,0 +1,6 @@
+<%= link_to(
+      from_all_or_todays == "todays" ? t("journal.all_journals") : t("journal.todays_journals"),
+      from_all_or_todays == "todays" ? all_journals_path : journals_path,
+      data: { turbo_stream: true },
+      class: "btn btn--secondary btn--manage-journal"
+    ) %>

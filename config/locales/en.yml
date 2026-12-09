@@ -143,11 +143,11 @@ en:
     draft_short: "D"
     actions:
       studied: "Studied"
-      mark_studied: "Mark Studied"
+      mark_studied: "Studied"
       studied_warning: "Mark this journal as studied and set it to return on a future date?"
       will_return_html: "Journal will return on %{date}"
-      change_date: "Change Date"
-      reading_mode: "Reading Mode"
+      change_date: "Date"
+      reading_mode: "Reading"
       double_check: "Double Check"
       linked_notes: "Linked Notes"
       compare: "Compare"
@@ -156,7 +156,7 @@ en:
   entry:
     entry: "Entry %{number}"
     listen: "Listen"
-    start_entry: "Start entry"
+    start_entry: "Entry"
     really_delete: "Really delete this entry?"
     empty_state: "No entries yet for this journal."
     created: "Entry was successfully created."

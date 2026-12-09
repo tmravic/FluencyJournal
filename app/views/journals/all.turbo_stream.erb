@@ -3,7 +3,7 @@
 <% end %>
 
 <%= turbo_stream.update "switch_button" do %>
-  <%= render 'journals/todays_journals_button' %>
+  <%= render "journals/switch_journals_button", from_all_or_todays: @from_all_or_todays %>
 <% end %>
 
 <%= turbo_stream.update "journals" do %>

@@ -1,0 +1,6 @@
+<%= turbo_frame_tag(list == "todays_notes" ? "todays_notes_button" : list == "all_notes" ? "all_notes_button" : "drafts_notes_button") do %>
+  <%= link_to t(list == "todays_notes" ? "note.due_today" : list == "all_notes" ? "note.all_notes" : "note.drafts"),
+              list == "todays_notes" ? notes_path : list == "all_notes" ? all_notes_path : drafts_notes_path,
+              class: "btn btn--secondary",
+              data: { turbo_frame: "notes_box" } %>
+<% end %>

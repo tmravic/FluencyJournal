@@ -2,8 +2,8 @@
 <!-- render "journals/journal_content", journal: @journal, entries: @entries -->
 
 <%= turbo_frame_tag "workspace" do %>
+  <h2><%= @journal.title %></h2>
   <div class="header">
-    <h2><%= @journal.title %></h2>
 
     <%= turbo_frame_tag "open_ai_assistant_button" do %>
       <%= render OpenAiAssistantButtonComponent.new(journal: @journal) %>
@@ -12,6 +12,14 @@
 
     <%= turbo_frame_tag "start_entry_button" do %>
       <%= render StartEntryButtonComponent.new(journal: @journal) %>
+    <% end %>
+
+    <%= turbo_frame_tag "draft_button" do %>
+      <%= render DraftButtonComponent.new(journal: @journal) %>
+    <% end %>
+
+    <%= turbo_frame_tag "rewrite_button" do %>
+      <%= render RewriteButtonComponent.new(journal: @journal) %>
     <% end %>
 
     <%= turbo_frame_tag "compare_button" do %>
@@ -34,24 +42,18 @@
       <% end %>
     <% end %>
 
-    <%= turbo_frame_tag "mark_studied_button" do %>
-      <% if @entries.present? %>
-        <%= render MarkStudiedButtonComponent.new(journal: @journal, from_all_or_todays: @from_all_or_todays) %>
-      <% end %>
-    <% end %>
-
     <%= turbo_frame_tag "change_journal_due_date_button" do %>
       <% if @entries.present? %>
         <%= render ChangeDueDateButtonComponent.new(journal: @journal) %>
       <% end %>
     <% end %>
 
-    <%= turbo_frame_tag "rewrite_button" do %>
-      <%= render RewriteButtonComponent.new(journal: @journal) %>
+    <%= turbo_frame_tag "mark_studied_button" do %>
+      <% if @entries.present? %>
+        <%= render MarkStudiedButtonComponent.new(journal: @journal, from_all_or_todays: @from_all_or_todays) %>
+      <% end %>
     <% end %>
-    <%= turbo_frame_tag "draft_button" do %>
-      <%= render DraftButtonComponent.new(journal: @journal) %>
-    <% end %>
+
   </div>
   <br>
 

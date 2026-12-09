@@ -3,7 +3,7 @@
 <% end %>
 <% if todays_journals_empty_after_study? %>
   <%= turbo_stream.update dom_id(Journal.new),
-                          partial: "journals/empty_state_today",
+                          partial: "journals/empty_state",
                           locals: { from_all_or_todays: @from_all_or_todays.presence || "todays" } %>
 <% end %>
 <%= turbo_stream.update "next_review_timestamp",

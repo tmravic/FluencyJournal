@@ -1,9 +1,10 @@
 <%= turbo_stream.update Journal.new, "" %>
 <%= turbo_stream.replace "workspace", partial: "journals/journal_content", locals: { journal: @journal } %>
-<% if @from_all_or_todays == "todays" %>
-  <%= turbo_stream.update "close_journal_button", partial: "journals/close_journal_button" %>
-<% else %>
-  <%= turbo_stream.update "close_journal_button", partial: "journals/close_journal_button_all" %>
+<%= turbo_stream.update "close_journal_button" do %>
+  <%= link_to t("journal.close_journal"),
+              (@from_all_or_todays == "todays" ? journals_path : all_journals_path),
+              class: "btn btn--dark btn--manage-journal",
+              data: { turbo_frame: "workspace", turbo_stream: true } %>
 <% end %>
 <%= turbo_stream.update "open_ai_assistant_button" do %>
   <%= render OpenAiAssistantButtonComponent.new(journal: @journal) %>
