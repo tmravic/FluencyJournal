@@ -59,7 +59,7 @@ RSpec.describe "Closing the AI assistant during a rewrite", type: :system do
     click_button "Rewrite"
     expect(page).to have_css("#entries .compare-results", text: "Parent line")
 
-    click_link "Open AI Assistant"
+    click_link "AI Assistant"
     expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
     rewrite = journal.rewrites.order(:id).last
     ai_query = create_answered_query(rewrite)

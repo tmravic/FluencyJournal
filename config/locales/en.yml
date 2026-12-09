@@ -123,7 +123,7 @@ en:
     todays_journals: "Today's Journals"
     start: "New Journal"
     back_to_journals: "Back to journals"
-    open_ai_assistant: "Open AI Assistant"
+    open_ai_assistant: "AI Assistant"
     close_ai_assistant: "Close AI Assistant"
     really_delete: "Really delete this journal?"
     created: "Journal was successfully created."
